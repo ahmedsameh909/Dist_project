@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+.env
+*.log
+__pycache__/
+tmp/
+results/latest/
+.DS_Store
+Thumbs.db

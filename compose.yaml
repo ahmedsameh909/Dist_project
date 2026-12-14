@@ -1,0 +1,39 @@
+name: relay-bank
+
+x-node: &node
+  image: cockroachdb/cockroach:v23.1.30
+  environment:
+    COCKROACH_SKIP_ENABLING_DIAGNOSTIC_REPORTING: "true"
+  stop_grace_period: 30s
+  command: >
+    start --insecure
+    --join=db1:26257,db2:26257,db3:26257
+    --cache=128MiB --max-sql-memory=128MiB
+  healthcheck:
+    test: ["CMD", "/cockroach/cockroach", "sql", "--insecure", "--host=localhost:26257", "-e", "SELECT 1"]
+    interval: 15s
+    timeout: 8s
+    retries: 8
+    start_period: 15s
+
+services:
+  db1:
+    <<: *node
+    hostname: db1
+    ports: ["127.0.0.1:27257:26257", "127.0.0.1:18080:8080"]
+    volumes: ["data1:/cockroach/cockroach-data"]
+  db2:
+    <<: *node
+    hostname: db2
+    ports: ["127.0.0.1:27258:26257", "127.0.0.1:18081:8080"]
+    volumes: ["data2:/cockroach/cockroach-data"]
+  db3:
+    <<: *node
+    hostname: db3
+    ports: ["127.0.0.1:27259:26257", "127.0.0.1:18082:8080"]
+    volumes: ["data3:/cockroach/cockroach-data"]
+
+volumes:
+  data1:
+  data2:
+  data3:

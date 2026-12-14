@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: three distinct CockroachDB v23.1 gateways serve the replicated schema
+ok 1 - three distinct CockroachDB v23.1 gateways serve the replicated schema
+  ---
+  duration_ms: 127.1351
+  type: 'test'
+  ...
+# Subtest: 12 simultaneous copies of a full-balance debit create one receipt
+ok 2 - 12 simultaneous copies of a full-balance debit create one receipt
+  ---
+  duration_ms: 243.7958
+  type: 'test'
+  ...
+# Subtest: concurrent distinct withdrawals cannot overdraw a shared source
+ok 3 - concurrent distinct withdrawals cannot overdraw a shared source
+  ---
+  duration_ms: 255.1684
+  type: 'test'
+  ...
+# Subtest: malformed requests, missing accounts and insufficient funds have no side effects
+ok 4 - malformed requests, missing accounts and insufficient funds have no side effects
+  ---
+  duration_ms: 156.2725
+  type: 'test'
+  ...
+# Subtest: a real CockroachDB 40001 after the writes retries the entire transfer
+ok 5 - a real CockroachDB 40001 after the writes retries the entire transfer
+  ---
+  duration_ms: 245.1735
+  type: 'test'
+  ...
+# Subtest: a simulated lost commit acknowledgement resolves against a real committed receipt
+ok 6 - a simulated lost commit acknowledgement resolves against a real committed receipt
+  ---
+  duration_ms: 184.5974
+  type: 'test'
+  ...
+# Subtest: a direct SQL overdraft is blocked by the schema
+ok 7 - a direct SQL overdraft is blocked by the schema
+  ---
+  duration_ms: 99.0259
+  type: 'test'
+  ...
+# Subtest: the whole journal reconciles with every stored balance
+ok 8 - the whole journal reconciles with every stored balance
+  ---
+  duration_ms: 18.1355
+  type: 'test'
+  ...
+# Subtest: accepts an integer number of piastres and normalizes UUIDs
+ok 9 - accepts an integer number of piastres and normalizes UUIDs
+  ---
+  duration_ms: 2.011
+  type: 'test'
+  ...
+# Subtest: rejects invalid amounts without rounding or coercion
+ok 10 - rejects invalid amounts without rounding or coercion
+  ---
+  duration_ms: 1.1991
+  type: 'test'
+  ...
+# Subtest: requires a key and two distinct, valid accounts
+ok 11 - requires a key and two distinct, valid accounts
+  ---
+  duration_ms: 0.4437
+  type: 'test'
+  ...
+# Subtest: distinguishes transient, ambiguous and permanent database errors
+ok 12 - distinguishes transient, ambiguous and permanent database errors
+  ---
+  duration_ms: 0.5793
+  type: 'test'
+  ...
+# Subtest: a serialization error at commit reruns all work after rollback and release
+ok 13 - a serialization error at commit reruns all work after rollback and release
+  ---
+  duration_ms: 1.739
+  type: 'test'
+  ...
+# Subtest: a broken socket is discarded and the next gateway commits
+ok 14 - a broken socket is discarded and the next gateway commits
+  ---
+  duration_ms: 0.3963
+  type: 'test'
+  ...
+# Subtest: business errors roll back once, without a retry
+ok 15 - business errors roll back once, without a retry
+  ---
+  duration_ms: 0.6295
+  type: 'test'
+  ...
+# Subtest: permanent unavailability returns 503 after bounded retries
+ok 16 - permanent unavailability returns 503 after bounded retries
+  ---
+  duration_ms: 0.7053
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1696.3357

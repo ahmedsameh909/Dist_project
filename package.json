@@ -1,0 +1,26 @@
+{
+  "name": "relay-bank",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serializable, idempotent bank transfers on three CockroachDB gateways",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "up": "node scripts/cluster.mjs up",
+    "down": "docker compose down",
+    "status": "node scripts/cluster.mjs status",
+    "start": "node src/server.mjs",
+    "demo": "node scripts/demo.mjs",
+    "audit": "node scripts/audit.mjs",
+    "test": "node --test test/unit.test.mjs",
+    "integration": "node --test test/integration.test.mjs",
+    "load": "node scripts/benchmark.mjs load",
+    "failover": "node scripts/benchmark.mjs failover",
+    "verify": "npm test && npm run integration && npm run load && npm run failover && npm run audit"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

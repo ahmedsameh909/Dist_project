@@ -1,0 +1,244 @@
+{
+  "mode": "failover",
+  "started": "2026-12-14T16:17:14.549Z",
+  "node": "v22.17.0",
+  "workers": 12,
+  "cluster": {
+    "status": [
+      {
+        "gateway": "db1",
+        "port": 27257,
+        "node_id": "1",
+        "build": "CockroachDB CCL v23.1.30 (x86_64-pc-linux-gnu, built 2024/12/09 17:37:15, go1.19.13)"
+      },
+      {
+        "gateway": "db2",
+        "port": 27258,
+        "node_id": "2",
+        "build": "CockroachDB CCL v23.1.30 (x86_64-pc-linux-gnu, built 2024/12/09 17:37:15, go1.19.13)"
+      },
+      {
+        "gateway": "db3",
+        "port": 27259,
+        "node_id": "3",
+        "build": "CockroachDB CCL v23.1.30 (x86_64-pc-linux-gnu, built 2024/12/09 17:37:15, go1.19.13)"
+      }
+    ],
+    "ranges": [
+      {
+        "table_name": "accounts",
+        "range_id": "65",
+        "lease_holder": "2",
+        "voting_replicas": [
+          "1",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "table_name": "customers",
+        "range_id": "64",
+        "lease_holder": "2",
+        "voting_replicas": [
+          "1",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "table_name": "transfers",
+        "range_id": "66",
+        "lease_holder": "2",
+        "voting_replicas": [
+          "1",
+          "3",
+          "2"
+        ]
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "before",
+      "started": "2026-12-14T16:17:14.660Z",
+      "seconds": 0.83,
+      "submitted": 60,
+      "successful": 60,
+      "errors": 0,
+      "byGateway": {
+        "db1": 16,
+        "db2": 23,
+        "db3": 21
+      },
+      "retried": 14,
+      "tps": 71.92,
+      "p50_ms": 111.54,
+      "p95_ms": 313.94,
+      "max_ms": 562.46
+    },
+    {
+      "name": "transition",
+      "started": "2026-12-14T16:17:15.496Z",
+      "seconds": 10.13,
+      "submitted": 120,
+      "successful": 120,
+      "errors": 0,
+      "byGateway": {
+        "db1": 56,
+        "db2": 12,
+        "db3": 52
+      },
+      "retried": 24,
+      "tps": 11.85,
+      "p50_ms": 82.16,
+      "p95_ms": 6841.9,
+      "max_ms": 9850.01
+    },
+    {
+      "name": "offline",
+      "started": "2026-12-14T16:17:25.859Z",
+      "seconds": 1.49,
+      "submitted": 120,
+      "successful": 120,
+      "errors": 0,
+      "byGateway": {
+        "db1": 64,
+        "db2": 0,
+        "db3": 56
+      },
+      "retried": 28,
+      "tps": 80.81,
+      "p50_ms": 76.78,
+      "p95_ms": 370.62,
+      "max_ms": 790.83
+    },
+    {
+      "name": "recovered",
+      "started": "2026-12-14T16:17:34.546Z",
+      "seconds": 0.72,
+      "submitted": 60,
+      "successful": 60,
+      "errors": 0,
+      "byGateway": {
+        "db1": 22,
+        "db2": 19,
+        "db3": 19
+      },
+      "retried": 13,
+      "tps": 83.26,
+      "p50_ms": 77.66,
+      "p95_ms": 314.48,
+      "max_ms": 623.12
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-14T16:17:15.501Z",
+      "message": "Issued SIGKILL to db2 with HTTP requests in flight"
+    },
+    {
+      "time": "2026-12-14T16:17:25.859Z",
+      "message": "db2 stopped and direct SQL unavailable"
+    },
+    {
+      "time": "2026-12-14T16:17:27.566Z",
+      "message": "Confirmed db2 remained stopped throughout the offline phase"
+    },
+    {
+      "time": "2026-12-14T16:17:27.566Z",
+      "message": "Starting db2 with its original volume"
+    },
+    {
+      "time": "2026-12-14T16:17:34.546Z",
+      "message": "All three SQL gateways reachable again"
+    }
+  ],
+  "recovered": {
+    "status": [
+      {
+        "gateway": "db1",
+        "port": 27257,
+        "node_id": "1",
+        "build": "CockroachDB CCL v23.1.30 (x86_64-pc-linux-gnu, built 2024/12/09 17:37:15, go1.19.13)"
+      },
+      {
+        "gateway": "db2",
+        "port": 27258,
+        "node_id": "2",
+        "build": "CockroachDB CCL v23.1.30 (x86_64-pc-linux-gnu, built 2024/12/09 17:37:15, go1.19.13)"
+      },
+      {
+        "gateway": "db3",
+        "port": 27259,
+        "node_id": "3",
+        "build": "CockroachDB CCL v23.1.30 (x86_64-pc-linux-gnu, built 2024/12/09 17:37:15, go1.19.13)"
+      }
+    ],
+    "ranges": [
+      {
+        "table_name": "accounts",
+        "range_id": "65",
+        "lease_holder": "1",
+        "voting_replicas": [
+          "1",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "table_name": "customers",
+        "range_id": "64",
+        "lease_holder": "1",
+        "voting_replicas": [
+          "1",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "table_name": "transfers",
+        "range_id": "66",
+        "lease_holder": "3",
+        "voting_replicas": [
+          "1",
+          "3",
+          "2"
+        ]
+      }
+    ]
+  },
+  "api": {
+    "commits": {
+      "db1": 158,
+      "db2": 54,
+      "db3": 148
+    },
+    "failures": {
+      "db1": 33,
+      "db2": 15,
+      "db3": 43
+    },
+    "retries": {
+      "serialization": 84,
+      "ambiguous": 1,
+      "connection": 6
+    }
+  },
+  "fixture": {
+    "accounts": 48,
+    "receipts": 360,
+    "opening_cents": 48000000,
+    "current_cents": 48000000,
+    "mismatches": 0,
+    "min_cents": 999588
+  },
+  "globalAudit": {
+    "accounts": "125",
+    "receipts": "969",
+    "opening_cents": "96504600",
+    "current_cents": "96504600",
+    "negative_accounts": "0",
+    "mismatches": "0"
+  },
+  "finished": "2026-12-14T16:17:35.412Z"
+}
